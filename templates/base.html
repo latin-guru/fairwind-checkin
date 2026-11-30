@@ -4,6 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Fairwind Travel Advisors{% endblock %}</title>
+  {%- set site_url = "https://fairwind-checkin-demo.onrender.com" -%}
+  {%- set og_image = site_url ~ "/static/og-preview.png" -%}
+  {%- set og_title = "Fairwind Travel Guest Check-in" -%}
+  {%- set og_description = "Consent-based travel guest check-in for Fairwind Travel Advisors, a fictional agency, flowing into HubSpot contact properties and traveler segments. Sample data." -%}
+  {%- set og_alt = "Fairwind Travel Guest Check-in, a sample-data portfolio demo for the fictional agency Fairwind Travel Advisors." %}
+  <meta property="og:title" content="{{ og_title }}">
+  <meta property="og:site_name" content="Fairwind Travel Advisors">
+  <meta property="og:description" content="{{ og_description }}">
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="{{ og_alt }}">
+  <meta property="og:url" content="{{ site_url if request.url.path == '/' else site_url ~ request.url.path }}">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ og_title }}">
+  <meta name="twitter:description" content="{{ og_description }}">
+  <meta name="twitter:image" content="{{ og_image }}">
+  <meta name="twitter:image:alt" content="{{ og_alt }}">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
